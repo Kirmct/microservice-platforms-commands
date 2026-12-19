@@ -34,3 +34,19 @@ kubectl apply -f K8S/
 ```
 
 Or run each service locally with `dotnet run`.
+
+## Configuration
+
+Database passwords are not stored in the repository. The config files use the placeholder `YOUR_PASSWORD`. Set the real connection string with an environment variable before you run the API:
+
+```bash
+export ConnectionStrings__PlatformsConnection="Server=localhost,1433;Initial Catalog=platformsdb;User ID=sa;Password=<your password>;"
+```
+
+On Kubernetes, SQL Server reads `SA_PASSWORD` from a secret named `mssql`:
+
+```bash
+kubectl create secret generic mssql --from-literal=SA_PASSWORD="<your password>"
+```
+
+Pass the same password to PlatformService through `ConnectionStrings__PlatformsConnection`.
